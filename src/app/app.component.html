@@ -3,18 +3,22 @@
 
 
 
-<div class="sq-btn" #menuBtn (click)="open()" [style.transform]="'rotate(' + mouseAngle + 'rad)'">></div>
+<!-- <div class="sq-btn" #menuBtn (click)="open()" [style.transform]="'rotate(' + mouseAngle + 'rad)'">></div> -->
 
-<sidemenu></sidemenu>
+<!-- <sidemenu></sidemenu> -->
 
 
 
 <!-- Notifications -->
 <div *ngIf="notifications && notifications.length > 0">
 
-    <div *ngFor="let n of notifications; let i = index;">
+    <div id="notification-container">
 
-        <notification [notification]="n" [index]="i"></notification>
+        <div *ngFor="let n of notifications; let i = index;">
+
+            <notification [notification]="n" [index]="i" [style.backgroundColor]="n.color"></notification>
+
+        </div>
 
     </div>
 

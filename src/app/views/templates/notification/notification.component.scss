@@ -6,16 +6,18 @@
 
     z-index: 10;
 
-    position: absolute;
-    bottom: 10px;
-    right: 10px;
+    display: inline-block;
 
-    display: block;
+    width: auto;
+    min-width: 50px;
+    height: 40px;
 
     background-color: var(--c-black);
     color: var(--c-yellow);
 
     font-size: .8rem;
+
+    margin: 2px;
 
     .notification-cont {
 

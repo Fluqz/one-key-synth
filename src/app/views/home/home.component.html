@@ -2,11 +2,12 @@
 <div class="wrapper">
 
     <div class="sq-btn mute" [class.active]="masterMuted" alt="Mute" title="Mute" (pointerdown)="onMuteMaster($event)">M</div>
+    <div class="sq-btn pause" [class.active]="pauseNotifications" alt="Stop notifications from disappearing" title="Stop notifications from disappearing" (pointerdown)="onPauseNotifications($event)">P</div>
 
 
     <div class="logo">
 
-        <h1 id="home-title">HALLODRI</h1>
+        <!-- <h1 id="home-title">HALLODRI</h1> -->
         
         <div id="wave-container">
 

@@ -26,8 +26,21 @@
 
             font-size: 1rem;
         }
+
+        .pause {
+
+            position: absolute;
+
+            top: 40px;
+            right: 40px;
+
+            font-size: 1rem;
+        }
+
         .mute.active,
-        .mute:hover {
+        .mute:hover,
+        .pause.active,
+        .pause:hover {
 
             color: var(--c-cyan);
         }
@@ -46,8 +59,8 @@
 
             #wave-container {
 
-                width: 300px;
-                height: 180px;
+                width: 350px;
+                height: 220px;
 
                 cursor: pointer;
                 margin: auto;
@@ -67,6 +80,10 @@
 
         width: auto;
         margin: 0px 10px;
+    }
+    .sq-btn:hover {
+
+        color: cyan;
     }
 }
 

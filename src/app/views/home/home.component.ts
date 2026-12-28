@@ -45,6 +45,9 @@ export class HomeComponent implements OnDestroy, AfterViewInit {
   /** Master muted flag */
   masterMuted: boolean = false
 
+  /** Flag for pausing notifications. */
+  pauseNotifications: boolean = false
+
 
   /** Synthesizer class instance using Tone */
   public synthesizer: Synthesizer
@@ -54,6 +57,8 @@ export class HomeComponent implements OnDestroy, AfterViewInit {
   public scale: number[]
   /** Number of notes played at a time. */
   public voiceAmount: number
+
+  private _triggerCount: number = 0
 
   /** Index number to store the currently used scale. Index is used with the scales array. */
   public scalesIndex: number = 0
@@ -147,6 +152,13 @@ export class HomeComponent implements OnDestroy, AfterViewInit {
     this.toggleMuteMaster()
   }
 
+  onPauseNotifications(e: PointerEvent) {
+
+    e.stopPropagation()
+
+    this.togglePauseNotifications()
+  }
+
   /** Toggles master mute/unmute */
   toggleMuteMaster() {
 
@@ -170,6 +182,14 @@ export class HomeComponent implements OnDestroy, AfterViewInit {
       this.masterMuted = false
       this.mute(false)
     }
+  }
+
+  togglePauseNotifications() {
+
+    this.pauseNotifications = !this.pauseNotifications
+
+    if(this.pauseNotifications) this.notification.pause()
+    else this.notification.unpause()
   }
 
   onSilence() {
@@ -272,11 +292,16 @@ export class HomeComponent implements OnDestroy, AfterViewInit {
     // Play synthesizer
     else {
 
+      // Increase trigger count
+      this._triggerCount++
+
       // Switch to analyzer wave on pointer down
       this.showStaticWave = false
       this.showAnalyzerWave = true
 
       const notes = this.triggerSynth()
+
+      const color = this.getRandomColor()
 
       let i = 0
       for(let n of notes) {
@@ -285,12 +310,21 @@ export class HomeComponent implements OnDestroy, AfterViewInit {
           type: 'AUDIO',
           title: 'Note ' + (i + 1),
           message: n,
-          duration: 2000
+          duration: 10000,
+          groudID: this._triggerCount,
+          color: color
         })
 
         i++
       }
     }
+  }
+
+  private getRandomColor() {
+
+    const n = Math.round(Math.random() * 10)
+
+    return `#${n}${n}${n}`
   }
 
   /** Triggers the synthesizer to play notes.

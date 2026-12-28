@@ -12,6 +12,22 @@
 }
 
 
+#notification-container {
+
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-end;
+
+    width: 100%;
+    height: auto;
+
+    position: fixed;
+    bottom: 0px;
+    left: 0px;
+    box-sizing: border-box;
+}
+
+
 
 
 @keyframes flash {

@@ -36,18 +36,13 @@ import { INotification } from 'src/app/provider/notification.service';
 })
 export class NotificationComponent {
 
-  private _botPos: number = 10
-
   /** INotification data. */
   @Input('notification') notification: INotification
+
+  private _index: number = 0
   /** Order number. Index in the NotificationService.notifications array. */
   @Input('index') set index(i: number) {
 
-    // Position notifications below each other. Newest top oldest bot.
-    this.bottom = i == 0 ? this._botPos : (i * 45) + this._botPos
+    this._index = i
   }
-
-  /** Bind css bottom attribute to host. */
-  @HostBinding('style.bottom.px') bottom: number = this._botPos
-
 }

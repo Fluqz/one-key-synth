@@ -17,6 +17,8 @@ export interface INotification {
     dirty?: boolean
     timeStamp?: number
     duration?: number
+    groudID?: number
+    color?: string
 }
 
 /** Predefined notifications */
@@ -99,6 +101,9 @@ export class NotificationService implements OnDestroy {
     /** onChange observable - Triggered everytime a note is added/removed or cleared. */
     onChange: Subject<INotification[]>
 
+    /** Flag for pausing timeout of notifications. */
+    private _pauseTimeout: boolean = false
+
     constructor() {
 
         this.notifications = []
@@ -160,6 +165,16 @@ export class NotificationService implements OnDestroy {
         return true
     }
 
+    pause() {
+
+        this._pauseTimeout = true
+    }
+
+    unpause() {
+
+        this._pauseTimeout = false
+    }
+
     /** Mark all notifications as dirty and clean. */
     clear() {
 
@@ -172,6 +187,9 @@ export class NotificationService implements OnDestroy {
      * Marks them as dirty and removes them in the next step.
      */
     private clean() {
+
+        /** If timeout is paused -> return */
+        if(this._pauseTimeout) return
 
         if(this.notifications.length == 0) return
 
