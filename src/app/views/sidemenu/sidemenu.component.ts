@@ -11,6 +11,7 @@ export class SidemenuComponent {
 
     { name: 'Synthesizer', link: 'https://fluqz.github.io/Synthesizer/' },
     { name: 'Audio World', link: 'https://fluqz.github.io/audio-world/' },
+    { name: 'Video Visualizer', link: 'https://fluqz.github.io/video-depth-visualizer/' },
     { name: 'Maze 3D', link: 'https://fluqz.github.io/maze-3D/' },
     { name: 'Game Of Life 3D', link: 'https://fluqz.github.io/game-of-life-3D/' },
     { name: 'Theremin 3D', link: 'https://fluqz.github.io/Etherphone3D/' },
